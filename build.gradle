@@ -6,11 +6,11 @@ plugins {
     id 'org.parchmentmc.librarian.forgegradle' version '1.+'
 }
 
-version = mod_version + '-' + minecraft_version
+version = minecraft_version + '-' + mod_version
 group = 'net.cathienova.kubejsbloodmagic'
 
 base {
-    archivesName = 'KubeJS Blood Magic'
+    archivesName = 'KubeJSBloodMagic'
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
@@ -24,6 +24,8 @@ minecraft {
             workingDirectory project.file('run')
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'debug'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
 
             mods {
                 "${mod_id}" {
@@ -78,6 +80,7 @@ dependencies {
     implementation fg.deobf("curse.maven:kubejs-forge-238086:${kubejs_file}")
     implementation fg.deobf("curse.maven:jei-238222:${jei_file}")
     implementation fg.deobf("curse.maven:blood-magic-224791:${blood_magic_file}")
+    runtimeOnly fg.deobf("curse.maven:patchouli-306770:${patchouli_file}")
 }
 
 tasks.named('jar', Jar).configure {

@@ -9,7 +9,7 @@ import dev.latvian.mods.kubejs.recipe.schema.RecipeSchema;
 
 public interface AlchemyTableRecipeJS
 {
-	RecipeKey<InputItem[]> input = ItemComponents.INPUT.asArray().key("input").noBuilders();
+	RecipeKey<InputItem[]> input = ItemComponents.UNWRAPPED_INPUT_ARRAY.key("input").noBuilders();
 	RecipeKey<OutputItem> output = ItemComponents.OUTPUT.key("output").noBuilders();
 	RecipeKey<Integer> syphon = NumberComponent.INT.key("syphon").optional(1000).alwaysWrite();
 	RecipeKey<Integer> ticks = NumberComponent.INT.key("ticks").optional(100).alwaysWrite();

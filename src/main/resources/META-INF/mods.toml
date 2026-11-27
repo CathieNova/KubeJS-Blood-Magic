@@ -11,7 +11,7 @@ license = "MIT"
 [[dependencies.kubejsbloodmagic]]
     modId = "kubejs"
     mandatory = true
-    versionRange = "[1604,)"
+    versionRange = "[2001,)"
     ordering = "AFTER"
     side = "BOTH"
 [[dependencies.kubejsbloodmagic]]
