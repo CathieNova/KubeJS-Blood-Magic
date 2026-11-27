@@ -83,6 +83,14 @@ dependencies {
     runtimeOnly fg.deobf("curse.maven:patchouli-306770:${patchouli_file}")
 }
 
+tasks.named('processResources', ProcessResources).configure {
+    inputs.property 'mod_version', mod_version
+
+    filesMatching('META-INF/mods.toml') {
+        expand 'mod_version': mod_version
+    }
+}
+
 tasks.named('jar', Jar).configure {
     manifest {
         attributes([

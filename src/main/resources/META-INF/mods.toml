@@ -4,10 +4,16 @@ license = "MIT"
 
 [[mods]]
     modId = "kubejsbloodmagic"
-    version = "${file.jarVersion}"
+    version = "${mod_version}"
     displayName = "KubeJS Blood Magic"
     authors = "CathieNova"
     description = '''Adds Blood Magic support to KubeJS'''
+[[dependencies.kubejsbloodmagic]]
+    modId = "minecraft"
+    mandatory = true
+    versionRange = "[1.20.1]"
+    ordering = "NONE"
+    side = "BOTH"
 [[dependencies.kubejsbloodmagic]]
     modId = "kubejs"
     mandatory = true
